@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Trang Chào Mừng - MyJourney</title>
+    <style>
+       
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+        body { background-color: #f9f9f9; color: #333; }
+        
+    
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            padding: 50px 0;
+        }
+
+      
+        .menu {
+            background-color: #333;
+            overflow: hidden;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .menu a {
+            float: left;
+            color: white;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .menu a:hover { background-color: #ff6b6b; }
+
+      
+        .banner {
+            width: 100%;
+            height: 90vh; 
+            background-image: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=2021');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+  
+        .lop-phu {
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 40px;
+            border-radius: 10px;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .banner h1 { font-size: 60px; margin-bottom: 20px; }
+        .banner p { font-size: 24px; margin-bottom: 40px; }
+
+        .nut-bam {
+            padding: 15px 40px;
+            background-color: #ff6b6b;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 20px;
+            font-weight: bold;
+            transition: 0.3s; 
+        }
+        .nut-bam:hover { background-color: #ff4757; transform: scale(1.05); }
+
+ 
+        .tinh-nang {
+            display: flex;
+            justify-content: space-between;
+            text-align: center;
+        }
+
+        .cot-tinh-nang {
+            background: white;
+            width: 30%;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .icon-to { font-size: 50px; margin-bottom: 20px; display: block; }
+        .cot-tinh-nang h3 { color: #ff6b6b; margin-bottom: 15px; }
+
+    
+        .gioi-thieu {
+            display: flex;
+            align-items: center;
+            background-color: white;
+            padding: 50px 10%; 
+        }
+        .anh-gioi-thieu { flex: 1; }
+        .anh-gioi-thieu img { width: 100%; border-radius: 10px; box-shadow: 10px 10px 0px #eee; }
+        .noi-dung-gioi-thieu { flex: 1; padding-left: 50px; }
+        
+   
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="menu">
+        <a href="index.html">TRANG CHỦ</a>
+        <a href="home.html">CÔNG CỤ LẬP KẾ HOẠCH</a>
+        <a href="hanhtrinh.html">BẢN ĐỒ & CHI PHÍ</a>
+        <a href="tainguyen.html">TÀI NGUYÊN</a>
+    </div>
+
+    <div class="banner">
+        <div class="lop-phu">
+            <h1>KHÁM PHÁ THẾ GIỚI</h1>
+            <p>Lập kế hoạch du lịch thông minh - Tiết kiệm - Cá nhân hóa</p>
+            <a href="home.html" class="nut-bam">Bắt Đầu Hành Trình Ngay</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 style="text-align: center; margin-bottom: 40px;">Tại Sao Chọn MyJourney?</h2>
+        <div class="tinh-nang">
+            <div class="cot-tinh-nang">
+                <span class="icon-to">📅</span>
+                <h3>Lập Kế Hoạch Dễ Dàng</h3>
+                <p>Công cụ sắp xếp lịch trình chi tiết theo từng khung giờ, giúp bạn không bỏ lỡ bất kỳ khoảnh khắc nào.</p>
+            </div>
+            <div class="cot-tinh-nang">
+                <span class="icon-to">💰</span>
+                <h3>Quản Lý Ngân Sách</h3>
+                <p>Tự động tính toán tổng chi phí dự kiến. Kiểm soát tiền bạc hiệu quả cho sinh viên.</p>
+            </div>
+            <div class="cot-tinh-nang">
+                <span class="icon-to">🗺️</span>
+                <h3>Bản Đồ Trực Quan</h3>
+                <p>Theo dõi lộ trình di chuyển ngay trên bản đồ và tìm kiếm các địa điểm hot nhất.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="gioi-thieu">
+        <div class="anh-gioi-thieu">
+            <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=1000" alt="Du lịch">
+        </div>
+        <div class="noi-dung-gioi-thieu">
+            <h2 style="color: #333; font-size: 35px;">Về Chúng Tôi</h2>
+            <p style="font-size: 18px; line-height: 1.6; color: #555;">
+                MyJourney được sinh ra từ niềm đam mê xê dịch của những sinh viên trẻ. Chúng tôi hiểu rằng việc lên kế hoạch cho một chuyến đi tự túc thường tốn rất nhiều thời gian và công sức.
+                <br><br>
+                Với MyJourney, bạn chỉ cần tập trung vào việc tận hưởng, mọi thứ còn lại từ lịch trình, chi phí đến mẹo vặt đã có chúng tôi lo.
+            </p>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 style="text-align: center; margin-bottom: 40px;">Người Dùng Nói Gì?</h2>
+        <div class="tinh-nang"> <div class="cot-tinh-nang" style="background: #fff3cd;">
+                <p>"Web rất dễ dùng, giúp mình tính tiền chuyến đi Đà Lạt vừa rồi cực chuẩn."</p>
+                <b>- Bạn Nam (ĐH Đại Nam)</b>
+            </div>
+            <div class="cot-tinh-nang" style="background: #d4edda;">
+                <p>"Giao diện đẹp, đơn giản. Thích nhất phần gợi ý địa điểm."</p>
+                <b>- Bạn Hương (Sinh viên năm 1)</b>
+            </div>
+            <div class="cot-tinh-nang" style="background: #cce5ff;">
+                <p>"Rất hữu ích cho sinh viên tụi mình. Mong web phát triển thêm app điện thoại."</p>
+                <b>- Bạn Tuấn (IT K15)</b>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <h3>MyJourney - Đồng hành cùng bạn</h3>
+        <p>Địa chỉ: Trường Đại học Đại Nam</p>
+        <p>Email: hoangvantoan141@gmail.com | Hotline: 1900 2007</p>
+        <p>&copy; Designed by HOANG VAN TOAN </p>
+    </footer>
+
+</body>
+</html>

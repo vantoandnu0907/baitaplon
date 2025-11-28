@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tài Nguyên - MyJourney</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; background-color: #f9f9f9; }
+        .menu { background-color: #333; overflow: hidden; }
+        .menu a { float: left; color: white; padding: 14px 20px; text-decoration: none; font-weight: bold; }
+        .menu a:hover { background-color: #ddd; color: black; }
+
+        .container { width: 80%; margin: 20px auto; }
+        
+       
+        .widget-thoi-tiet {
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .widget-thoi-tiet input { padding: 8px; border-radius: 4px; border: none; }
+        .widget-thoi-tiet button { padding: 8px; background: #fff; color: #4facfe; border: none; font-weight: bold; cursor: pointer; }
+
+       
+        .grid-meo { display: flex; gap: 20px; flex-wrap: wrap; }
+        .card-meo {
+            background: white;
+            border: 1px solid #ddd;
+            width: 45%;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        .card-meo h3 { margin-top: 0; color: #d35400; }
+
+        
+        .form-chia-se {
+            background: white;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        .form-chia-se textarea { width: 100%; height: 100px; padding: 10px; margin-bottom: 10px; }
+        .btn-dang { background: #333; color: white; padding: 10px 20px; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="menu">
+        <a href="home.html">TRANG CHỦ</a>
+        <a href="hanhtrinh.html">HÀNH TRÌNH</a>
+        <a href="tainguyen.html">TÀI NGUYÊN</a>
+    </div>
+
+    <div class="container">
+        <div class="widget-thoi-tiet">
+            <h2>Tra Cứu Thời Tiết 🌤️</h2>
+            <input type="text" id="thanh-pho" placeholder="Nhập tên thành phố...">
+            <button onclick="xemThoiTiet()">Xem Ngay</button>
+            <div id="ket-qua-thoi-tiet" style="margin-top: 15px; font-size: 20px; font-weight: bold;"></div>
+        </div>
+
+        <h2>Mẹo Tiết Kiệm Chi Phí</h2>
+        <div class="grid-meo">
+            <div class="card-meo">
+                <h3>Săn vé 0 đồng</h3>
+                <p>Đặt vé máy bay trước 3 tháng và canh các khung giờ vàng khuyến mãi.</p>
+            </div>
+            <div class="card-meo">
+                <h3>Ở Homestay giá rẻ</h3>
+                <p>Chọn phòng Dorm hoặc Homestay xa trung tâm một chút để tiết kiệm 40% chi phí.</p>
+            </div>
+        </div>
+
+        <h2>Cộng Đồng Chia Sẻ 💬</h2>
+        <div class="form-chia-se">
+            <h3>Chia sẻ câu chuyện của bạn</h3>
+            <textarea placeholder="Bạn đã đi đâu? Có gì vui không? Hãy kể cho mọi người nghe..."></textarea>
+            <br>
+            <button class="btn-dang" onclick="alert('Bài viết của bạn đã được gửi đi duyệt!')">Đăng Bài</button>
+        </div>
+    </div>
+
+    <script>
+        function xemThoiTiet() {
+            var tp = document.getElementById("thanh-pho").value;
+            if(tp == "") { alert("Nhập tên thành phố đi bạn ơi!"); return; }
+
+           
+            var doC = Math.floor(Math.random() * 10) + 20; 
+            
+            document.getElementById("ket-qua-thoi-tiet").innerText = 
+                "Thời tiết tại " + tp + ": " + doC + "°C - Có nắng nhẹ";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Trang Chủ - MyJourney</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; background-color: #f4f4f4; }
+        
+     
+        .menu { background-color: #333; overflow: hidden; }
+        .menu a { float: left; color: white; padding: 14px 20px; text-decoration: none; font-weight: bold; }
+        .menu a:hover { background-color: #ddd; color: black; }
+
+        .nut-ve-bia { background-color: #555; }
+        .nut-ve-bia:hover { background-color: #ff6b6b !important; color: white !important; }
+
+        .container { width: 80%; margin: 20px auto; }
+
+        .link-quay-lai {
+            text-decoration: none; color: #666; font-size: 14px; margin-bottom: 15px; display: inline-block;
+        }
+        .link-quay-lai:hover { color: #ff6b6b; text-decoration: underline; }
+
+      
+        .khung-lap-ke-hoach {
+            background: white; padding: 30px; border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); text-align: center;
+        }
+
+        .khung-lap-ke-hoach input, .khung-lap-ke-hoach select {
+            padding: 10px; margin: 10px; width: 200px;
+            border: 1px solid #ccc; border-radius: 4px;
+        }
+
+        .btn-chinh {
+            background-color: #ff6b6b; color: white; padding: 10px 25px;
+            border: none; cursor: pointer; font-size: 16px; border-radius: 4px;
+        }
+
+        .btn-luu { background-color: #28a745; margin-top: 10px; }
+
+     
+        .bang-da-luu {
+            width: 100%; margin-top: 20px; border-collapse: collapse; background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: none;
+        }
+        .bang-da-luu th, .bang-da-luu td {
+            border: 1px solid #ddd; padding: 10px; text-align: left;
+        }
+        .bang-da-luu th { background-color: #007bff; color: white; }
+        
+        .btn-xoa-dong {
+            background-color: #dc3545; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 3px;
+        }
+
+   
+        .goi-y-container { display: flex; justify-content: space-between; margin-top: 30px; }
+        .the-dia-diem { background: white; width: 30%; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .the-dia-diem img { width: 100%; height: 150px; object-fit: cover; }
+        .the-dia-diem h3 { text-align: center; margin: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="menu">
+        <a href="index.html" class="nut-ve-bia">⬅️ VỀ TRANG BÌA</a>
+        <a href="home.html" style="background-color: #ff6b6b;">CÔNG CỤ</a>
+        <a href="hanhtrinh.html">BẢN ĐỒ & CHI PHÍ</a>
+        <a href="tainguyen.html">TÀI NGUYÊN</a>
+    </div>
+
+    <div class="container">
+        <a href="index.html" class="link-quay-lai">← Quay lại màn hình chào mừng</a>
+
+        <div class="khung-lap-ke-hoach">
+            <h2>Lập Kế Hoạch Chuyến Đi</h2>
+            <p>Nhập thông tin để bắt đầu hành trình của bạn</p>
+            
+            <form id="form-ke-hoach">
+                <input type="text" id="diem-di" placeholder="Điểm xuất phát (VD: Hà Nội)">
+                <input type="text" id="diem-den" placeholder="Điểm đến (VD: Đà Nẵng)">
+                <br>
+                <label>Ngày đi:</label> <input type="date" id="ngay-di">
+                <label>Ngày về:</label> <input type="date" id="ngay-ve">
+                <br>
+                <button type="button" class="btn-chinh" onclick="chuyenTrang()">Bắt Đầu Lập Kế Hoạch</button>
+                <br>
+                <button type="button" class="btn-chinh btn-luu" onclick="luuHanhTrinh()">Lưu Hành Trình Này</button>
+            </form>
+
+            <div id="khung-lich-su" style="margin-top: 30px; display: none;">
+                <h3>📋 Danh Sách Hành Trình Đã Lưu</h3>
+                <table class="bang-da-luu" id="bang-luu">
+                    <thead>
+                        <tr>
+                            <th>Điểm đi</th>
+                            <th>Điểm đến</th>
+                            <th>Ngày đi</th>
+                            <th>Ngày về</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="than-bang">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
+        <h2 style="margin-top: 40px;">Gợi Ý Điểm Đến Hot</h2>
+        <div class="goi-y-container">
+            <div class="the-dia-diem">
+                <img src="https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?q=80&w=400" alt="Đà Nẵng">
+                <h3>Đà Nẵng</h3>
+            </div>
+            <div class="the-dia-diem">
+                <img src="https://images.unsplash.com/photo-1504457047772-27faf1c00561?q=80&w=400" alt="Đà Lạt">
+                <h3>Đà Lạt</h3>
+            </div>
+            
+            <div class="the-dia-diem">
+                <img src="https://images.unsplash.com/photo-1528127269322-539801943592?q=80&w=400" alt="Tuyên Quang">
+                <h3>Tuyên Quang</h3>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function chuyenTrang() {
+            var den = document.getElementById("diem-den").value;
+            if (den == "") {
+                alert("Bạn chưa nhập điểm đến!");
+            } else {
+                alert("Đang chuyển sang trang chi tiết cho chuyến đi tới: " + den);
+            }
+        }
+
+        function luuHanhTrinh() {
+            var di = document.getElementById("diem-di").value;
+            var den = document.getElementById("diem-den").value;
+            var ngayDi = document.getElementById("ngay-di").value;
+            var ngayVe = document.getElementById("ngay-ve").value;
+
+            if (di == "" || den == "" || ngayDi == "") {
+                alert("Vui lòng nhập đầy đủ thông tin trước khi lưu!");
+                return;
+            }
+
+            document.getElementById("khung-lich-su").style.display = "block";
+            document.getElementById("bang-luu").style.display = "table";
+
+            var dongMoi = `
+                <tr>
+                    <td>${di}</td>
+                    <td><b>${den}</b></td>
+                    <td>${ngayDi}</td>
+                    <td>${ngayVe}</td>
+                    <td><button class="btn-xoa-dong" onclick="xoaDong(this)">Xóa</button></td>
+                </tr>
+            `;
+
+            document.getElementById("than-bang").innerHTML += dongMoi;
+            alert("Đã lưu thành công hành trình: " + di + " -> " + den);
+            document.getElementById("diem-den").value = "";
+        }
+
+        function xoaDong(nutBam) {
+            if (confirm("Bạn có chắc muốn xóa hành trình này?")) {
+                var dongCanXoa = nutBam.parentElement.parentElement;
+                dongCanXoa.remove();
+            }
+        }
+    </script>
+</body>
+</html>

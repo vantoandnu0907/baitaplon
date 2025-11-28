@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Hành Trình - MyJourney</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; padding-bottom: 50px; background-color: #f9f9f9; }
+        
+      
+        .menu { background-color: #333; overflow: hidden; }
+        .menu a { float: left; color: white; padding: 14px 20px; text-decoration: none; font-weight: bold; }
+        .menu a:hover { background-color: #ddd; color: black; }
+
+        
+        .nut-ve-bia { background-color: #555; }
+        .nut-ve-bia:hover { background-color: #ff6b6b !important; color: white !important; }
+
+        .container { display: flex; width: 90%; margin: 20px auto; gap: 20px; }
+        
+     
+        .cot-trai { flex: 1; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); height: fit-content; }
+        .cot-trai input { width: 90%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; }
+        .cot-trai button { width: 100%; padding: 10px; background: #007bff; color: white; border: none; cursor: pointer; border-radius: 4px; font-weight: bold; }
+        .cot-trai button:hover { background: #0056b3; }
+
+        .cot-phai { flex: 2; }
+        
+      
+        .khung-ban-do {
+            width: 100%;
+            height: 350px; 
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            background: #eee;
+        }
+        
+        
+        .item-list {
+            border-left: 5px solid #28a745; 
+            padding: 15px;
+            margin-bottom: 10px;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border-radius: 4px;
+        }
+
+        .btn-xoa { background: #dc3545; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 3px; margin-left: 5px;}
+        .btn-sua { background: #ffc107; color: black; border: none; padding: 5px 10px; cursor: pointer; border-radius: 3px; }
+    </style>
+</head>
+<body>
+
+    <div class="menu">
+        <a href="index.html" class="nut-ve-bia">⬅️ VỀ TRANG BÌA</a>
+        <a href="home.html">CÔNG CỤ</a>
+        <a href="hanhtrinh.html" style="background-color: #ff6b6b;">BẢN ĐỒ & CHI PHÍ</a> <a href="tainguyen.html">TÀI NGUYÊN</a>
+    </div>
+
+    <div class="container">
+        <div class="cot-trai">
+            <h3 style="margin-top: 0; color: #007bff;">📍 Thêm Điểm Đến</h3>
+            <label>Tên địa điểm:</label>
+            <input type="text" id="ten-dd" placeholder="Ví dụ: Hồ Gươm, Chợ Bến Thành...">
+            
+            <label>Chi phí dự kiến (VNĐ):</label>
+            <input type="number" id="chi-phi" placeholder="0">
+            
+            <button onclick="themDiaDiem()">+ Thêm vào lộ trình</button>
+            
+            <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+            
+            <h3>💰 Tổng chi phí: <span id="tong-tien" style="color: #dc3545; font-size: 24px;">0</span> VNĐ</h3>
+        </div>
+
+        <div class="cot-phai">
+            <h3>🗺️ Bản Đồ Lộ Trình (Google Maps)</h3>
+            
+            <div class="khung-ban-do">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15738110.955688218!2d102.6517172825666!3d15.540136630454316!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31157a4d736a1e5f%3A0xb03bb0c9e2fe62be!2zVmnhu4d0IE5hbQ!5e0!3m2!1svi!2s!4v1700000000000!5m2!1svi!2s" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+
+            <h3>📋 Chi Tiết Lịch Trình</h3>
+            <div id="danh-sach-route">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        var tongTien = 0;
+
+        function themDiaDiem() {
+            var ten = document.getElementById("ten-dd").value;
+            var tien = document.getElementById("chi-phi").value;
+
+            if (ten == "") { alert("Vui lòng nhập tên địa điểm!"); return; }
+            if (tien == "") tien = 0;
+            tien = parseInt(tien);
+
+            
+            tongTien += tien;
+            document.getElementById("tong-tien").innerText = tongTien.toLocaleString('vi-VN'); // Format số tiền đẹp hơn (có dấu chấm)
+
+           
+            var divMoi = document.createElement("div");
+            divMoi.className = "item-list";
+            divMoi.innerHTML = `
+                <div>
+                    <b>${ten}</b> <br> 
+                    <small style="color: #666;">Chi phí: ${tien.toLocaleString('vi-VN')} VNĐ</small>
+                </div>
+                <div>
+                    <button class="btn-sua" onclick="suaItem(this)">Sửa</button>
+                    <button class="btn-xoa" onclick="xoaItem(this, ${tien})">Xóa</button>
+                </div>
+            `;
+
+            document.getElementById("danh-sach-route").appendChild(divMoi);
+
+       
+            document.getElementById("ten-dd").value = "";
+            document.getElementById("chi-phi").value = "";
+        }
+
+      
+        function xoaItem(nutBam, giaTien) {
+            if(confirm("Bạn muốn xóa điểm đến này?")) {
+                nutBam.parentElement.parentElement.remove(); 
+                tongTien -= giaTien; 
+                document.getElementById("tong-tien").innerText = tongTien.toLocaleString('vi-VN');
+            }
+        }
+
+        
+        function suaItem(nutBam) {
+            alert("Chức năng đang được phát triển! Vui lòng xóa đi nhập lại.");
+        }
+    </script>
+</body>
+</html>
